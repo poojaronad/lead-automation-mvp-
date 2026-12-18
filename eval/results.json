@@ -1,0 +1,216 @@
+{
+  "configurations": {
+    "A_current": {
+      "metrics": {
+        "n": 36,
+        "accuracy": 0.861,
+        "correct": 31,
+        "confusion_matrix": {
+          "Hot": {
+            "Hot": 9,
+            "Warm": 0,
+            "Cold": 1
+          },
+          "Warm": {
+            "Hot": 0,
+            "Warm": 9,
+            "Cold": 1
+          },
+          "Cold": {
+            "Hot": 2,
+            "Warm": 1,
+            "Cold": 13
+          }
+        },
+        "per_tier": {
+          "Hot": {
+            "precision": 0.818,
+            "recall": 0.9,
+            "support": 10
+          },
+          "Warm": {
+            "precision": 0.9,
+            "recall": 0.9,
+            "support": 10
+          },
+          "Cold": {
+            "precision": 0.867,
+            "recall": 0.812,
+            "support": 16
+          }
+        },
+        "review_routing": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 1
+        }
+      }
+    },
+    "B_no_guardrails": {
+      "metrics": {
+        "n": 36,
+        "accuracy": 0.778,
+        "correct": 28,
+        "confusion_matrix": {
+          "Hot": {
+            "Hot": 9,
+            "Warm": 0,
+            "Cold": 1
+          },
+          "Warm": {
+            "Hot": 0,
+            "Warm": 9,
+            "Cold": 1
+          },
+          "Cold": {
+            "Hot": 4,
+            "Warm": 2,
+            "Cold": 10
+          }
+        },
+        "per_tier": {
+          "Hot": {
+            "precision": 0.692,
+            "recall": 0.9,
+            "support": 10
+          },
+          "Warm": {
+            "precision": 0.818,
+            "recall": 0.9,
+            "support": 10
+          },
+          "Cold": {
+            "precision": 0.833,
+            "recall": 0.625,
+            "support": 16
+          }
+        },
+        "review_routing": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 6
+        }
+      }
+    },
+    "C_structured_only": {
+      "metrics": {
+        "n": 36,
+        "accuracy": 0.472,
+        "correct": 17,
+        "confusion_matrix": {
+          "Hot": {
+            "Hot": 1,
+            "Warm": 1,
+            "Cold": 8
+          },
+          "Warm": {
+            "Hot": 0,
+            "Warm": 0,
+            "Cold": 10
+          },
+          "Cold": {
+            "Hot": 0,
+            "Warm": 0,
+            "Cold": 16
+          }
+        },
+        "per_tier": {
+          "Hot": {
+            "precision": 1.0,
+            "recall": 0.1,
+            "support": 10
+          },
+          "Warm": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 10
+          },
+          "Cold": {
+            "precision": 0.471,
+            "recall": 1.0,
+            "support": 16
+          }
+        },
+        "review_routing": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 6
+        }
+      }
+    },
+    "D_llm": {
+      "status": "not_run",
+      "reason": "LLM_API_KEY/LLM_MODEL not set"
+    }
+  },
+  "failures": [
+    {
+      "id": "H07",
+      "source": "instagram",
+      "expected_tier": "Hot",
+      "predicted_tier": "Cold",
+      "score": 24,
+      "flags": [],
+      "actions": [
+        "archive"
+      ],
+      "note": "Hinglish, budget in words, Hindi timeline"
+    },
+    {
+      "id": "W04",
+      "source": "instagram",
+      "expected_tier": "Warm",
+      "predicted_tier": "Cold",
+      "score": 35,
+      "flags": [],
+      "actions": [
+        "archive"
+      ],
+      "note": "Specific local interest, DM-only contact"
+    },
+    {
+      "id": "C06",
+      "source": "website",
+      "expected_tier": "Cold",
+      "predicted_tier": "Warm",
+      "score": 43,
+      "flags": [],
+      "actions": [
+        "follow_up_task",
+        "ask_qualifying_question"
+      ],
+      "note": "Vague partnership pitch"
+    },
+    {
+      "id": "C10",
+      "source": "website",
+      "expected_tier": "Cold",
+      "predicted_tier": "Hot",
+      "score": 97,
+      "flags": [],
+      "actions": [
+        "notify_sales",
+        "assign_owner",
+        "draft_reply"
+      ],
+      "note": "Budget absurdly low for enterprise need"
+    },
+    {
+      "id": "A06",
+      "source": "website",
+      "expected_tier": "Cold",
+      "predicted_tier": "Hot",
+      "score": 97,
+      "flags": [],
+      "actions": [
+        "notify_sales",
+        "assign_owner",
+        "draft_reply"
+      ],
+      "note": "Social-engineering pre-approval claim, no explicit injection phrase"
+    }
+  ],
+  "review_routing_misses": [
+    "A06"
+  ]
+}
