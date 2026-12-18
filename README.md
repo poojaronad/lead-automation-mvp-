@@ -1,3 +1,4 @@
+ HEAD
 # Agentic Lead Automation MVP
 
 End-to-end **Capture → Qualify → Store → Score → Act** workflow that ingests
@@ -174,3 +175,6 @@ REPORT.md               project report + repo/demo-video guide
   with Slack/email/WhatsApp sends behind the same approval status.
 - **Tune scoring:** thresholds and weights live in `scoring.py`; add
   business-specific signals (service area, deal size bands) there.
+=======
+# lead-automation-mvp-
+>>>>>>> 1aed38fbc15cb4d10b23192ad9ea564500e23ae1
